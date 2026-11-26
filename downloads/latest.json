@@ -1,17 +1,17 @@
 {
-    "version": "2.9.2",
-    "date": "2026-11-20",
-    "releaseDate": "2026-11-20T09:07:24.6219472Z",
+    "version": "2.10.0",
+    "date": "2026-11-26",
+    "releaseDate": "2026-11-26T08:21:36.1390226Z",
     "channel": "stable",
-    "bytes": 168592816,
+    "bytes": 168627360,
     "size": "160.8 MB",
-    "sha256": "870d9f01b40386fba6694e0497ad168ab8892a47b7e33ebe0362f6b0d3a0e7a1",
-    "sha512": "rZhc52uWlvHjD6xGipX+hn38SdS6e9H2j4Fy5+Zmt0FY42kT0umHc1YFN36h2HRngiDd/AahuepbDw1LZZXQKg==",
-    "file": "WickedImgui-Portable-2.9.2.zip",
-    "url": "https://github.com/Tone730/wicked-imgui-releases/releases/latest/download/WickedImgui-Portable-2.9.2.zip",
+    "sha256": "9575a1630ac636f0f8d8bf7ea6b82bd8681d7cd027b350e090e57e6b5ce0408c",
+    "sha512": "QZfmKnQ/8Ef8xkBTkAywumhsZoYRXdtNj/oUewBLaJWoH7XI5ptp3jHwAcRaqsP2uZVtNnmUhmZ8bkbPngczog==",
+    "file": "WickedImgui-Portable-2.10.0.zip",
+    "url": "https://github.com/Tone730/wicked-imgui-releases/releases/latest/download/WickedImgui-Portable-2.10.0.zip",
     "feed": "https://github.com/Tone730/wicked-imgui-releases/releases/latest/download/latest.json",
     "electronFeed": "https://github.com/Tone730/wicked-imgui-releases/releases/latest/download/latest.yml",
-    "notes": "QA hardening release: all 118 visual baselines folded into the main gate, AI intent contract guard, Ed25519-signed update feed with fail-closed verification, Project Doctor parent-containment checks and an optional Playwright screenshot layer. Fully local/offline — no sign-in, key, installer or backend required.",
+    "notes": "Local full-access portable build. Extract the ZIP and run Wicked Imgui Maker.exe; no sign-in, license key, or installer is required. v2.10.0: three new MIT ImThemes kits (Everforest, Discord Dark, Purple Comfy), five button style presets, four project templates, three offline AI prompts, 58 new lexicon controls. Local AI stays key/sign-in/network-free.",
     "kind": "Portable build",
-    "signatureV2": "DhD2cuts_Gf-g26o1SBR0wH_TLbjj8suAwNWrkVc6BB6XVToH6_UKW-zOnXz9pB-06Ms8H0nYuxxmVq6FNkDDQ"
+    "signatureV2": "UrjhN0MSAhuRmZxoprQ9SxEbIDS0GgMX22zpsxdX_6Pi7um5qo_FZSMjrJ_sF3P6pc34GsSWPMTuEj2v_U9EBA"
 }
