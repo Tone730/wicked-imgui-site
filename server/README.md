@@ -1,4 +1,4 @@
-# Wicked Imgui — free account + license server
+# Wicked-Builder — free account + license server
 
 A small, dependency-free Node.js service with two jobs: the original signed-license API (HMAC keys, 3-device limit) and the account API that `js/auth.js` already expects (scrypt passwords, HttpOnly sessions, profile/devices, billing intents and a signed webhook). It also serves the static dashboard when you want one origin. See `../DEPLOY.md` for the full runbook.
 

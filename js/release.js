@@ -1,21 +1,21 @@
 // Single source of truth for the Downloads page.
-// This build is the local full-access Wicked ImGui Maker portable package.
+// This build is the local full-access Wicked-Builder portable package.
 export const RELEASE = {
   // false until the final portable ZIP is attached; the page shows setup instructions while false.
   attached: true,
-  version: '2.10.0',
-  date: '2026-11-26',
-  bytes: 168627360,
+  version: '2.11.0',
+  date: '2026-11-27',
+  bytes: 168642573,
   size: '160.8 MB',
-  sha256: '9575a1630ac636f0f8d8bf7ea6b82bd8681d7cd027b350e090e57e6b5ce0408c',
-  sha512: 'QZfmKnQ/8Ef8xkBTkAywumhsZoYRXdtNj/oUewBLaJWoH7XI5ptp3jHwAcRaqsP2uZVtNnmUhmZ8bkbPngczog==',
+  sha256: '220e3308dda0448ece730aec5f7c9efd95bd86318e6b141bc160599ac0e94912',
+  sha512: 'Ggs2gVcbL0dcBKeLimtYvocB5RGPtXI14pD4CiwH98gkCxc15RoiLONrmvYrbQ01xiYiXUWhVFJwh2tBjSHL3Q==',
   channel: 'stable',
   feedUrl: 'downloads/latest.json',
   electronFeedUrl: 'downloads/latest.yml',
-  notes: 'Local full-access portable build. Extract the ZIP and run Wicked Imgui Maker.exe; no sign-in, license key, or installer is required. v2.10.0: three new MIT ImThemes kits (Everforest, Discord Dark, Purple Comfy), five button style presets, four project templates, three offline AI prompts, 58 new lexicon controls. Local AI stays key/sign-in/network-free.',
+  notes: 'Local full-access portable build. Extract the ZIP and run Wicked-Builder.exe; no sign-in, license key, or installer is required. v2.11.0: screenshot-to-layout reconstruction (offline CV analysis turns mockups into editable widgets), renamed to Wicked-Builder, three new MIT ImThemes kits (Everforest, Discord Dark, Purple Comfy), five button style presets, four project templates, three offline AI prompts, 58 new lexicon controls. Local AI stays key/sign-in/network-free.',
   // File name inside the downloads/ folder (relative to this site's root).
-  file: 'WickedImgui-Portable-2.10.0.zip',
-  kind: 'Portable ZIP — extract and run Wicked Imgui Maker.exe',
+  file: 'WickedBuilder-Portable-2.11.0.zip',
+  kind: 'Portable ZIP — extract and run Wicked-Builder.exe',
   changes: [
     ['Kits', 'Added three more MIT-sourced ImThemes kits — Everforest, Discord Dark and Purple Comfy — with exact rgba() palette/style boards, global presets, editable premades and verbatim upstream licence texts (25 kits, 48 presets, 28 premades, 124 visual boards).'],
     ['Buttons', 'Added five button style presets sourced from current ImGui/Material/glass patterns: Velvet, Material, Squircle, Glass button and Link button. All are editable style fragments on the existing button widget; no new runtime dependency.'],

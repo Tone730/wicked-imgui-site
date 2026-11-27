@@ -1,4 +1,4 @@
-# Wicked Imgui — deployment runbook
+# Wicked-Builder — deployment runbook
 
 Everything here is **configuration and code**. It does not pretend accounts, payments or email are live: with no server URL and no checkout URLs the dashboard remains in the explicit browser-only preview (`test / test` = Pro, `free / free` = Free).
 
@@ -51,7 +51,7 @@ Use this when the dashboard is on GitHub Pages / Cloudflare Pages and the API is
 | `PAYHIP_API_KEY` | Payhip API key | Verifies Payhip webhook signatures; keep it secret |
 | `BREVO_API_KEY` | Brevo API key | Recommended free provider; no domain needed; keep it secret |
 | `RESEND_API_KEY` | Resend API key | Alternative provider; needs a verified domain for non-owner recipients |
-| `MAIL_FROM` | verified sender, e.g. `Wicked Imgui <wick777@engineer.com>` | From address on your verified sender/domain |
+| `MAIL_FROM` | verified sender, e.g. `Wicked-Builder <wick777@engineer.com>` | From address on your verified sender/domain |
 | `MAIL_REPLY_TO` | `wick777@engineer.com` | Where replies go |
 | `SITE_URL` | `https://tone730.github.io/wicked-imgui-site/` | Base URL for links in emails |
 | `MAIL_WEBHOOK_URL` | optional HTTPS endpoint | Alternative to Resend; receives `{to,type,token,link,subject,text,html}` |
@@ -65,7 +65,7 @@ Use this when the dashboard is on GitHub Pages / Cloudflare Pages and the API is
 1. Create a free Brevo account at https://www.brevo.com (300 emails/day, no card).
 2. In **Senders & IPs → Senders**, add and verify your own email address (e.g. `wick777@engineer.com`) — this needs no domain. Watch your inbox for the verification link.
 3. Create an API key (Account → API keys) with email sending permission.
-4. Set `BREVO_API_KEY`, `MAIL_FROM` = `Wicked Imgui <wick777@engineer.com>` (the verified address), `MAIL_REPLY_TO` and `SITE_URL` on the API host. Restart. Leave `RESEND_API_KEY` empty.
+4. Set `BREVO_API_KEY`, `MAIL_FROM` = `Wicked-Builder <wick777@engineer.com>` (the verified address), `MAIL_REPLY_TO` and `SITE_URL` on the API host. Restart. Leave `RESEND_API_KEY` empty.
 5. Register a test account with any email: a verification email should arrive, and `confirm.html?type=verify&token=…` should mark it confirmed. Use “Forgot password?” to test the reset link.
 
 ### Email setup (Resend, alternative — needs a domain)
@@ -134,7 +134,7 @@ Two independent, deliberate preview-states exist:
    The generator reads `.env` (real environment variables still win). Every value left empty stays hidden / preview-only. No Lemon Squeezy anywhere.
 2. **Server intents** — set `CHECKOUT_URL_MONTHLY`, `CHECKOUT_URL_YEARLY`, `CHECKOUT_PORTAL_URL` on the API host. `POST /v1/billing/checkout {interval}` and `/v1/billing/portal` then return `{url}`. With no URL they return `billing_unavailable` (503) instead of a fake checkout.
 
-**Payhip is the recommended first provider.** Full setup is in [PAYHIP.md](PAYHIP.md): create a **Membership** product (Stripe connected) with `$25/month` and `$108/year` plans, paste each plan's direct `/order?link=KEY&pricing_plan=PLAN_ID` URL into `.env`, set `BILLING_PROVIDER=payhip` and `PAYHIP_API_KEY` on the API host, then subscribe to `paid`, `refunded`, `subscription.created` and `subscription.deleted` webhooks. Buyers should use the same email as their Wicked Imgui account; the dashboard also appends `metadata[wicked_email]` to the checkout URLs in live mode.
+**Payhip is the recommended first provider.** Full setup is in [PAYHIP.md](PAYHIP.md): create a **Membership** product (Stripe connected) with `$25/month` and `$108/year` plans, paste each plan's direct `/order?link=KEY&pricing_plan=PLAN_ID` URL into `.env`, set `BILLING_PROVIDER=payhip` and `PAYHIP_API_KEY` on the API host, then subscribe to `paid`, `refunded`, `subscription.created` and `subscription.deleted` webhooks. Buyers should use the same email as their Wicked-Builder account; the dashboard also appends `metadata[wicked_email]` to the checkout URLs in live mode.
 
 ### Webhook verification
 

@@ -4,7 +4,7 @@ param(
   [string] $Exe,
 
   [string] $Version = '1.0.0',
-  [string] $Notes   = 'Community build of Wicked Imgui.',
+  [string] $Notes   = 'Community build of Wicked-Builder.',
   [string] $Channel = 'stable',
   [string] $BaseUrl = 'http://127.0.0.1:8124/downloads/',
 

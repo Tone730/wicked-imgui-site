@@ -1,4 +1,4 @@
-"""Deep integrity verification for a published Wicked ImGui Maker release.
+"""Deep integrity verification for a published Wicked-Builder release.
 
 Offline by default. Reads the local feed files and the packaged ZIP, checks
 checksums/sizes agree everywhere, verifies the ZIP layout, then extracts the
@@ -32,12 +32,12 @@ DOWNLOADS = ROOT / "downloads"
 JS_DIR = ROOT / "js"
 GH = pathlib.Path("C:/Program Files/GitHub CLI/gh.exe")
 RELEASES_REPO = "Tone730/wicked-imgui-releases"
-PREFIX = "Wicked Imgui Maker/"
+PREFIX = "Wicked-Builder/"
 REQUIRED = [
     PREFIX + "README-FIRST.txt",
-    PREFIX + "Wicked ImGui Maker.exe",
+    PREFIX + "Wicked-Builder.exe",
     PREFIX + "resources/app.asar",
-    PREFIX + "resources/updater/WickedUpdate.exe",
+    PREFIX + "resources/updater/WickedBuilderUpdate.exe",
     PREFIX + "THIRD-PARTY-NOTICES.txt",
 ]
 RECORD_RE = re.compile(
@@ -105,7 +105,7 @@ def main() -> int:
 
     latest = json.loads(latest_path.read_text(encoding="utf-8"))
     version = args.version or str(latest.get("version", ""))
-    zip_name = f"WickedImgui-Portable-{version}.zip"
+    zip_name = f"WickedBuilder-Portable-{version}.zip"
     zip_path = DOWNLOADS / zip_name
     yml = yml_path.read_text(encoding="utf-8")
     rel = release_js.read_text(encoding="utf-8")
@@ -155,12 +155,12 @@ def main() -> int:
         stray = [n for n in names if n and not n.startswith(PREFIX)
                  and "__MACOSX" not in n]
         check("single top-level folder", not stray,
-              "only Wicked Imgui Maker/" if not stray else ", ".join(stray[:3]))
+              "only Wicked-Builder/" if not stray else ", ".join(stray[:3]))
         licenses = [n for n in names if n.startswith(PREFIX + "licenses/") and n.endswith(".txt")]
         check("licence texts in ZIP", len(licenses) >= 13, f"{len(licenses)} files")
 
         asar = zf.read(PREFIX + "resources/app.asar")
-        exe = zf.read(PREFIX + "Wicked ImGui Maker.exe")
+        exe = zf.read(PREFIX + "Wicked-Builder.exe")
         try:
             expected = asar_header_hash(asar)
             matches = list(RECORD_RE.finditer(exe))

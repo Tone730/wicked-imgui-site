@@ -1,6 +1,6 @@
-# Wicked Imgui — Dashboard Remake
+# Wicked-Builder — Dashboard Remake
 
-An offline-capable dashboard built as **Wicked Imgui**. Every page and flow in this folder works locally.
+An offline-capable dashboard built as **Wicked-Builder**. Every page and flow in this folder works locally.
 
 **Zero-cost launch options** (payments, hosting, signing, licensing, analytics) are collected in [FREE-STACK.md](FREE-STACK.md). No vendor is hard-coded — everything is configured in `js/config.js`.
 
@@ -34,9 +34,9 @@ Every internal link on every page resolves (53/53 checked). No console errors an
 
 ## What was rebuilt
 
-| Area | Wicked Imgui |
+| Area | Wicked-Builder |
 |---|---|
-| Page title / brand | `Wicked Imgui` |
+| Page title / brand | `Wicked-Builder` |
 | Plan names | `Wicked Pro` / `Wicked Free` |
 | License keys | `SWI-XXXXX-XXXXX-...` |
 | Storage keys | `swi.site.users`, `swi.site.session`, etc. |
@@ -95,7 +95,7 @@ export const RELEASE = {
   electronFeedUrl: 'downloads/latest.yml',
   notes: 'What changed in this build.',
   file: 'WickedImgui-Portable-2.2.1.zip',
-  kind: 'Portable ZIP — extract and run Wicked Imgui Maker.exe',
+  kind: 'Portable ZIP — extract and run Wicked-Builder.exe',
   changes: [['Tag', 'Description']],
   older: [],                            // previous releases, newest first
 };
@@ -103,7 +103,7 @@ export const RELEASE = {
 
 ## Attached local full-access build and live release
 
-`js/release.js` describes the rebuilt **Wicked Imgui Maker 2.2.1** portable ZIP, generated from
+`js/release.js` describes the rebuilt **Wicked-Builder 2.2.1** portable ZIP, generated from
 `C:\Users\Wick\WickedImguiMaker\dist`. The build starts as Wicked Local Pro, needs no sign-in or key,
 ships a built-in offline AI provider, includes C++/C#/Rust runtime sources for source export, and
 contains all unlocked widgets, themes, effects, templates, and workflow tools. Account actions and
@@ -228,7 +228,7 @@ Because the release is a portable ZIP, the app verifies the published SHA-256/SH
 
 **Payhip setup steps (live)**
 
-1. Create a **Membership** product (recurring needs Stripe connected) named **Wicked Imgui Pro** with two plans: Monthly `$25`/month and Yearly `$108`/year. Publish it as **Published + Visible**.
+1. Create a **Membership** product (recurring needs Stripe connected) named **Wicked-Builder Pro** with two plans: Monthly `$25`/month and Yearly `$108`/year. Publish it as **Published + Visible**.
 2. Copy each plan's direct `/order?link=KEY&pricing_plan=PLAN_ID` URL from the Pricing tab. The product page is `https://payhip.com/b/KEY`.
 3. Regenerate the static links: put the URLs in `.env` (`CHECKOUT_URL_MONTHLY`, `CHECKOUT_URL_YEARLY`, `CHECKOUT_PORTAL_URL`) then run `node tools\set-checkout-urls.js`. See [PAYHIP.md](PAYHIP.md) for the currently configured WicksLab links.
 4. Set `BILLING_PROVIDER=payhip` and `PAYHIP_API_KEY` on the API host, then subscribe to `paid`, `refunded`, `subscription.created` and `subscription.deleted` webhooks so the server flips accounts between Free and Pro and stores invoices.

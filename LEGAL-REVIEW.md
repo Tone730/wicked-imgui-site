@@ -6,7 +6,7 @@
 
 | Item | Current value / location |
 |---|---|
-| Operator | Wicked Imgui, operated by an individual developer / sole developer (`js/config.js` → `legal.operator`, `privacy.html` §1) |
+| Operator | Wicked-Builder, operated by an individual developer / sole developer (`js/config.js` → `legal.operator`, `privacy.html` §1) |
 | Governing law | State of Florida, United States (`privacy.html` §25, `js/config.js` → `legal.state`) |
 | Support / account email | `wick777@engineer.com` |
 | Billing / refund email | `wickz77r@gmail.com` |

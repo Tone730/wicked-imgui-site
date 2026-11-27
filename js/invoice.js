@@ -19,10 +19,10 @@ function empty(message) {
 function render(account, invoice) {
   if (!invoice) return empty('That invoice could not be found.');
   const date = new Date(invoice.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-  document.title = `${invoice.id} — Wicked Imgui`;
+  document.title = `${invoice.id} — Wicked-Builder`;
   paper.innerHTML = `
     <div class="invoice-top">
-      <a class="brand" href="./"><img src="assets/logo-mark.svg" alt="">Wicked Imgui</a>
+      <a class="brand" href="./"><img src="assets/logo-mark.svg" alt="">Wicked-Builder</a>
       <div style="text-align:right">
         <div class="label mono">Invoice</div>
         <div class="mono">${esc(invoice.id)}</div>

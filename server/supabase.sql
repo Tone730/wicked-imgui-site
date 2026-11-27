@@ -1,4 +1,4 @@
--- Supabase schema for Wicked Imgui's optional managed persistence.
+-- Supabase schema for Wicked-Builder's optional managed persistence.
 -- Run once in the Supabase SQL editor, then set STORAGE_BACKEND=supabase,
 -- SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY on the API host.
 

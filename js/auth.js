@@ -1,4 +1,4 @@
-// Account client. With CONFIG.apiBase set it talks to the Wicked Imgui account server (see README.md → API);
+// Account client. With CONFIG.apiBase set it talks to the Wicked-Builder account server (see README.md → API);
 // without it the site runs in preview mode and keeps accounts in this browser's localStorage.
 import { CONFIG } from './config.js';
 import { ApiError } from './api-error.js';
@@ -14,7 +14,7 @@ const MESSAGES = {
   wrong_password: 'That password isn’t correct.',
   rate_limited: 'Too many attempts. Wait a minute and try again.',
   unauthorized: 'Your session has ended. Log in again.',
-  network: 'Can’t reach the Wicked Imgui server. Check your connection and try again.',
+  network: 'Can’t reach the Wicked-Builder server. Check your connection and try again.',
   server_error: 'Something went wrong on our side. Try again in a moment.',
   invalid_token: 'This link has expired or was already used. Ask for a new one.',
   invalid_request: 'Something in the form isn’t right. Check it and try again.',

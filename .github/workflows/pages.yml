@@ -1,4 +1,4 @@
-name: Deploy Wicked Imgui dashboard
+name: Deploy Wicked-Builder dashboard
 
 on:
   push:

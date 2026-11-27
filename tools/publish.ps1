@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  One-command, fully-local publish pipeline for Wicked ImGui Maker + dashboard.
+  One-command, fully-local publish pipeline for Wicked-Builder + dashboard.
 
 .DESCRIPTION
   Validates inputs, keeps app/package.json, dashboard js/config.js and js/release.js
@@ -39,7 +39,7 @@ $appDir     = Join-Path $appRoot 'app'
 $appPkg     = Join-Path $appDir 'package.json'
 $buildPs1   = Join-Path $appRoot 'build.ps1'
 $distDir    = Join-Path $appRoot 'dist'
-$exePath    = Join-Path $distDir 'Wicked ImGui Maker.exe'
+$exePath    = Join-Path $distDir 'Wicked-Builder.exe'
 $jsDir      = Join-Path $root 'js'
 $configJs   = Join-Path $jsDir 'config.js'
 $releaseJs  = Join-Path $jsDir 'release.js'
@@ -49,7 +49,7 @@ $packagePs1 = Join-Path $PSScriptRoot 'package-app.ps1'
 $modulePath = Join-Path $PSScriptRoot 'changelog.psm1'
 $history    = Join-Path $downloads 'build-history.jsonl'
 
-$defaultNotes = 'Local full-access portable build with a self-hosted update feed: updates are checksum-verified and opened for extraction. Extract the ZIP and run Wicked Imgui Maker.exe; no sign-in, license key, or installer is required.'
+$defaultNotes = 'Local full-access portable build with a self-hosted update feed: updates are checksum-verified and opened for extraction. Extract the ZIP and run Wicked-Builder.exe; no sign-in, license key, or installer is required.'
 
 # ---------------------------------------------------------------- helpers
 function Write-Step {
@@ -311,7 +311,7 @@ function Assert-Release {
     [Parameter(Mandatory = $true)] [string] $Version
   )
 
-  $zipName = "WickedImgui-Portable-$Version.zip"
+  $zipName = "WickedBuilder-Portable-$Version.zip"
   $zipPath = Join-Path $downloads $zipName
   $jsonPath = Join-Path $downloads 'latest.json'
   $ymlPath = Join-Path $downloads 'latest.yml'

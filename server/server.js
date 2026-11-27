@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Wicked Imgui — free, dependency-free account + license server.
+// Wicked-Builder — free, dependency-free account + license server.
 // Node 18+ only. Run: node server.js   →   http://127.0.0.1:8787
 //
 // JSON endpoints:
@@ -95,15 +95,15 @@ const BREVO_API_URL = process.env.BREVO_API_URL || 'https://api.brevo.com/v3/smt
 const RESEND_API_KEY = process.env.RESEND_API_KEY || '';
 const RESEND_API_URL = process.env.RESEND_API_URL || 'https://api.resend.com/emails';
 const MAIL_WEBHOOK_URL = process.env.MAIL_WEBHOOK_URL || '';
-const MAIL_FROM = process.env.MAIL_FROM || 'Wicked Imgui <onboarding@resend.dev>';
+const MAIL_FROM = process.env.MAIL_FROM || 'Wicked-Builder <onboarding@resend.dev>';
 const MAIL_REPLY_TO = process.env.MAIL_REPLY_TO || '';
 const SITE_URL = ((process.env.SITE_URL || 'https://tone730.github.io/wicked-imgui-site/').replace(/\/+$/, '')) + '/';
 const provider = () => BREVO_API_KEY ? 'Brevo' : RESEND_API_KEY ? 'Resend' : MAIL_WEBHOOK_URL ? 'Webhook' : 'Not configured';
 const mailEnabled = () => !!(BREVO_API_KEY || RESEND_API_KEY || MAIL_WEBHOOK_URL);
-/** Split "Wicked Imgui <no-reply@example.com>" into { name, email }. */
+/** Split "Wicked-Builder <no-reply@example.com>" into { name, email }. */
 function parseFrom(value) {
   const m = String(value || '').match(/^\s*(.*?)\s*<([^>]+)>\s*$/);
-  return m ? { name: m[1] || 'Wicked Imgui', email: m[2].trim() } : { name: 'Wicked Imgui', email: String(value || '').trim() };
+  return m ? { name: m[1] || 'Wicked-Builder', email: m[2].trim() } : { name: 'Wicked-Builder', email: String(value || '').trim() };
 }
 // Small in-process counters surfaced in the admin panel so a broken mail or
 // webhook setup is visible before a customer reports it. They reset on restart.
@@ -516,22 +516,22 @@ function mailMessage(type, link) {
   const safe = escHtml(link);
   if (type === 'reset') {
     return {
-      subject: 'Reset your Wicked Imgui password',
-      text: `Use this link within 1 hour to choose a new Wicked Imgui password:\n\n${link}\n\nIf you did not ask for this, ignore this email.\n`,
+      subject: 'Reset your Wicked-Builder password',
+      text: `Use this link within 1 hour to choose a new Wicked-Builder password:\n\n${link}\n\nIf you did not ask for this, ignore this email.\n`,
       html: `<div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:auto;color:#e7e9ee;background:#0b0c0e;padding:28px;border-radius:12px">
   <h1 style="font-size:20px;margin:0 0 12px">Reset your password</h1>
-  <p style="color:#a8adb8;line-height:1.6">We received a request to reset the password for your Wicked Imgui account. This link expires in 1 hour.</p>
+  <p style="color:#a8adb8;line-height:1.6">We received a request to reset the password for your Wicked-Builder account. This link expires in 1 hour.</p>
   <p style="margin:24px 0"><a href="${safe}" style="background:#7c5cff;color:#fff;text-decoration:none;padding:11px 20px;border-radius:8px;display:inline-block;font-weight:600">Choose a new password</a></p>
   <p style="color:#7d8390;font-size:13px;line-height:1.6">If you did not ask for this, you can ignore this email. If the button doesn’t work, copy this link into your browser:<br><span style="word-break:break-all">${safe}</span></p>
 </div>`,
     };
   }
   return {
-    subject: 'Confirm your Wicked Imgui email',
-    text: `Confirm your email address for Wicked Imgui:\n\n${link}\n\nIf you did not create this account, ignore this email.\n`,
+    subject: 'Confirm your Wicked-Builder email',
+    text: `Confirm your email address for Wicked-Builder:\n\n${link}\n\nIf you did not create this account, ignore this email.\n`,
     html: `<div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:auto;color:#e7e9ee;background:#0b0c0e;padding:28px;border-radius:12px">
   <h1 style="font-size:20px;margin:0 0 12px">Confirm your email</h1>
-  <p style="color:#a8adb8;line-height:1.6">Thanks for signing up. Confirm your address to finish setting up your Wicked Imgui account.</p>
+  <p style="color:#a8adb8;line-height:1.6">Thanks for signing up. Confirm your address to finish setting up your Wicked-Builder account.</p>
   <p style="margin:24px 0"><a href="${safe}" style="background:#7c5cff;color:#fff;text-decoration:none;padding:11px 20px;border-radius:8px;display:inline-block;font-weight:600">Confirm email</a></p>
   <p style="color:#7d8390;font-size:13px;line-height:1.6">If you did not create this account, ignore this email. If the button doesn’t work, copy this link into your browser:<br><span style="word-break:break-all">${safe}</span></p>
 </div>`,
@@ -591,7 +591,7 @@ async function deliverToken(db, type, email, ttl) {
       const r = await fetch(MAIL_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ to: email, type, token, link, subject: msg.subject, text: msg.text, html: msg.html, app: 'Wicked Imgui' }),
+        body: JSON.stringify({ to: email, type, token, link, subject: msg.subject, text: msg.text, html: msg.html, app: 'Wicked-Builder' }),
         signal: AbortSignal.timeout(5000),
       });
       delivered = r.ok;
@@ -769,7 +769,7 @@ function normalizeBillingEvent(event) {
       date: isoDate(raw.date ?? raw.date_created ?? raw.date_subscription_started),
       renewsAt: raw.current_period_end ? isoTime(raw.current_period_end, addDays(30)) : undefined,
       endsAt: raw.ends_at ? isoTime(raw.ends_at, addDays(30)) : undefined,
-      description: name || 'Wicked Imgui Pro — subscription',
+      description: name || 'Wicked-Builder Pro — subscription',
     },
   };
 }
@@ -1487,7 +1487,7 @@ const server = http.createServer(async (req, res) => {
 (async () => {
   if (remote) await remoteLoad();
   server.listen(PORT, HOST, () => {
-    console.log(`Wicked Imgui account + license server → http://${HOST}:${PORT}`);
+    console.log(`Wicked-Builder account + license server → http://${HOST}:${PORT}`);
     console.log(`Mail provider: ${deliveryState.provider} (enabled=${mailEnabled()}, from=${MAIL_FROM || 'default'})`);
   });
 })().catch((err) => { console.error('Server startup failed:', err.message); process.exit(1); });

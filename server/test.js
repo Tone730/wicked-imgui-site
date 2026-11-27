@@ -427,7 +427,7 @@ const register = (email, password, extra = {}) => post('/v1/auth/register', { na
     metadata: { wicked_email: 'payhip@example.com' },
     price: 1000,
     date: 1703693218,
-    items: [{ product_name: 'Wicked Imgui Pro — Monthly' }],
+    items: [{ product_name: 'Wicked-Builder Pro — Monthly' }],
   });
   check('signed Payhip paid event accepted', paid.status === 200 && paid.body.ok === true, `${paid.status} ${JSON.stringify(paid.body)}`);
   const phPaid = await request('/v1/account', { cookie: phBuyer.cookie });
@@ -553,7 +553,7 @@ const register = (email, password, extra = {}) => post('/v1/auth/register', { na
       BILLING_PROVIDER: 'generic',
       BREVO_API_KEY: 'test-brevo-key',
       BREVO_API_URL: `http://127.0.0.1:${brevoSinkPort}/v3/smtp/email`,
-      MAIL_FROM: 'Wicked Imgui <no-reply@example.org>',
+      MAIL_FROM: 'Wicked-Builder <no-reply@example.org>',
       SITE_URL: `http://127.0.0.1:${brevoPort}/`,
     },
     stdio: ['ignore', 'pipe', 'pipe'],

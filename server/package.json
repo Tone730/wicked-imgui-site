@@ -2,7 +2,7 @@
   "name": "wicked-imgui-license-server",
   "version": "1.0.0",
   "private": true,
-  "description": "Free, dependency-free license server for Wicked Imgui",
+  "description": "Free, dependency-free license server for Wicked-Builder",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

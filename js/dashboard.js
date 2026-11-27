@@ -112,12 +112,12 @@ function renderOverview() {
   const max = acc.license.maxDevices;
   const steps = [
     [true, 'Get the full-access build', 'Download the portable ZIP from the Downloads page.'],
-    [true, 'Run Wicked Imgui Maker', `Extract it and launch <span class="mono">Wicked Imgui Maker.exe</span>. ${rel ? esc(rel.size) : ''}`],
+    [true, 'Run Wicked-Builder', `Extract it and launch <span class="mono">Wicked-Builder.exe</span>. ${rel ? esc(rel.size) : ''}`],
     [true, 'You are already Pro', 'The app starts as <b>Wicked Local Pro</b>. No sign-in or license key is required.'],
     [true, 'Build your first .exe', 'Pick a template, press <span class="kbd">F5</span>, or export C++, C#, or Rust source.'],
   ];
   $('#view-overview').innerHTML = `
-    <div><h2>${greeting()}, ${esc(firstName())}</h2><p class="sub" style="margin-top:6px">Here’s your Wicked Imgui account at a glance.</p></div>
+    <div><h2>${greeting()}, ${esc(firstName())}</h2><p class="sub" style="margin-top:6px">Here’s your Wicked-Builder account at a glance.</p></div>
     <div class="cards">
       <div class="card">
         <span class="label">Plan</span>
@@ -148,7 +148,7 @@ function renderOverview() {
       <div class="card">
         <div class="card-head"><h3>License key</h3></div>
         <div class="license-key" style="font-size:13px"><span class="grow">${esc(maskKey(acc.license.key))}</span></div>
-        <p style="margin-top:12px">You can also activate Wicked Imgui offline with this key. <a class="link" href="#license">Details →</a></p>
+        <p style="margin-top:12px">You can also activate Wicked-Builder offline with this key. <a class="link" href="#license">Details →</a></p>
       </div>
     </div>`;
 }
@@ -176,10 +176,10 @@ function renderLicense() {
       <table class="table kv" style="margin-top:18px"><tbody>${rows.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</tbody></table>
     </div>
     <div class="card">
-      <div class="card-head"><h3>Activate Wicked Imgui</h3></div>
+      <div class="card-head"><h3>Activate Wicked-Builder</h3></div>
       <ol class="how">
         <li>The downloadable full-access build needs no activation: it starts signed in as <b>Wicked Local Pro</b>.</li>
-        <li>Extract the portable ZIP and run <span class="mono">Wicked Imgui Maker.exe</span>; every feature is already unlocked locally.</li>
+        <li>Extract the portable ZIP and run <span class="mono">Wicked-Builder.exe</span>; every feature is already unlocked locally.</li>
         <li>The hosted account and key flows below remain available for the website and future online builds. This local package never needs them.</li>
       </ol>
     </div>`;
@@ -227,11 +227,11 @@ function renderDownloads() {
   const hashText = esc(latest?.sha256 || 'Not available until a build is attached');
 
   $('#view-downloads').innerHTML = `
-    <div><h2>Downloads</h2><p class="sub" style="margin-top:6px">Wicked Imgui Maker for Windows 10 and 11 (64-bit). The local full-access build is portable: extract it and run the executable.</p></div>
+    <div><h2>Downloads</h2><p class="sub" style="margin-top:6px">Wicked-Builder for Windows 10 and 11 (64-bit). The local full-access build is portable: extract it and run the executable.</p></div>
 
     <div class="card update-card">
       <div class="card-head"><h3>Auto updates</h3><span class="chip">${esc((latest?.channel || CONFIG.updates.channel || 'stable').toUpperCase())}</span></div>
-      <p>Wicked Imgui Maker checks a self-hosted feed at <span class="mono">${esc(CONFIG.updates.baseUrl)}</span> on launch. Update files are verified with their published SHA-512 before install.</p>
+      <p>Wicked-Builder checks a self-hosted feed at <span class="mono">${esc(CONFIG.updates.baseUrl)}</span> on launch. Update files are verified with their published SHA-512 before install.</p>
       <div class="update-status ${esc(updateState.status)}">${icon(updateState.status === 'error' ? 'info' : 'check', 16)}<span>${esc(updateState.message)}</span></div>
       <div class="update-actions">
         <button class="btn sm" type="button" data-check-updates>Check for updates</button>
@@ -252,7 +252,7 @@ function renderDownloads() {
       <div class="release-main">
         <img src="assets/logo-mark.svg" alt="" width="48" height="48">
         <div class="grow">
-          <h3>Wicked Imgui ${esc(latest.version)} <span class="chip" style="margin-left:6px">${ready ? 'LATEST' : 'PENDING'}</span> ${updateBadge()}</h3>
+          <h3>Wicked-Builder ${esc(latest.version)} <span class="chip" style="margin-left:6px">${ready ? 'LATEST' : 'PENDING'}</span> ${updateBadge()}</h3>
           <p>Windows x64 · ${esc(latest.kind || 'Portable build')} · ${esc(latest.size)} · ${fmtDate(latest.date)}</p>
         </div>
         ${ready
@@ -397,7 +397,7 @@ async function loadBuildHistory() {
 function renderChangelog() {
   const all = releases.filter((r) => r && r.attached !== false);
   $('#view-changelog').innerHTML = `
-    <div><h2>Changelog</h2><p class="sub" style="margin-top:6px">Every released build of Wicked Imgui Maker, newest first. Checksums are published so you can verify any download.</p></div>
+    <div><h2>Changelog</h2><p class="sub" style="margin-top:6px">Every released build of Wicked-Builder, newest first. Checksums are published so you can verify any download.</p></div>
     ${all.length ? all.map((r, i) => `
       <div class="card changelog-item">
         <div class="card-head">
@@ -416,7 +416,7 @@ function renderDevices() {
   const used = acc.devices.length;
   const max = acc.license.maxDevices;
   $('#view-devices').innerHTML = `
-    <div><h2>Devices</h2><p class="sub" style="margin-top:6px">Computers signed in to Wicked Imgui with your account. Sign one out to free a slot — it will ask for a sign-in next time it starts.</p></div>
+    <div><h2>Devices</h2><p class="sub" style="margin-top:6px">Computers signed in to Wicked-Builder with your account. Sign one out to free a slot — it will ask for a sign-in next time it starts.</p></div>
     <div class="card">
       <div class="card-head"><h3>${used} of ${max} computers</h3><span class="grow"></span><span class="dim" style="font-size:13px">${max - used} free</span></div>
       <div class="meter" style="margin:0 0 18px"><i style="width:${Math.min(100, (used / max) * 100)}%"></i></div>
@@ -429,13 +429,13 @@ function renderDevices() {
             <td class="col-sm-hide">${d.current ? '<span class="status"><i></i>This computer</span>' : '<span class="status off"><i></i>Signed in</span>'}</td>
             <td class="r"><button class="btn sm" type="button" data-revoke="${esc(d.id)}">Sign out</button></td>
           </tr>`).join('')}</tbody>
-      </table></div>` : `<div class="empty">${icon('devices')}<p>No computers yet. Install Wicked Imgui and sign in — it will show up here.</p></div>`}
+      </table></div>` : `<div class="empty">${icon('devices')}<p>No computers yet. Install Wicked-Builder and sign in — it will show up here.</p></div>`}
     </div>`;
   $$('[data-revoke]').forEach((b) => b.addEventListener('click', async () => {
     const d = acc.devices.find((x) => x.id === b.dataset.revoke);
     const ok = await confirmDialog({
       title: `Sign out ${d.name}?`,
-      text: 'Wicked Imgui on that computer will ask for a sign-in the next time it checks its license. Your projects on it are not touched.',
+      text: 'Wicked-Builder on that computer will ask for a sign-in the next time it checks its license. Your projects on it are not touched.',
       confirm: 'Sign out computer',
       danger: true,
       action: async () => {
@@ -805,7 +805,7 @@ async function upgrade() {
 
 function route() {
   let id = location.hash.slice(1);
-  if (id === 'welcome') { toast('Account created — welcome to Wicked Imgui'); history.replaceState(null, '', '#overview'); id = 'overview'; }
+  if (id === 'welcome') { toast('Account created — welcome to Wicked-Builder'); history.replaceState(null, '', '#overview'); id = 'overview'; }
   if (!VIEWS[id]) id = 'overview';
   $$('.view').forEach((v) => v.classList.toggle('on', v.id === 'view-' + id));
   $$('.dash-nav a').forEach((a) => {
@@ -814,7 +814,7 @@ function route() {
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   $('#view-title').textContent = VIEWS[id];
-  document.title = `${VIEWS[id]} — Wicked Imgui`;
+  document.title = `${VIEWS[id]} — Wicked-Builder`;
   menu(false);
   scrollTo(0, 0);
 }
@@ -907,8 +907,8 @@ function payBar(state) {
       If you were charged, Pro turns on as soon as it does. Write to ${support} with the email you paid with and we'll sort it out.</span>
       <button class="btn sm" type="button" data-pay-retry>Check again</button>`,
     done: `${icon('check')}<span class="grow"><b>Wicked Pro is active — thank you!</b>
-      Sign in to the Wicked Imgui app with ${esc(acc.user.email)} and Pro unlocks there too.</span>
-      <a class="btn sm primary" href="#downloads">Download Wicked Imgui</a>`,
+      Sign in to the Wicked-Builder app with ${esc(acc.user.email)} and Pro unlocks there too.</span>
+      <a class="btn sm primary" href="#downloads">Download Wicked-Builder</a>`,
   }[state];
   bar.dataset.state = state;
   bar.hidden = false;

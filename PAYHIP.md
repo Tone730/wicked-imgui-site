@@ -25,16 +25,16 @@ Put secrets in `wicked-imgui\.env` on this machine. The server reads it automati
 ## 2. Create the products in Payhip
 
 1. Sign up at <https://payhip.com/> and connect **Stripe** under **Account → Payment Details**. Recurring billing requires Stripe; PayPal alone is not enough. Payhip refuses to add a subscription plan until Stripe is connected. Note: Stripe may show a "not able to accept live payments" warning right after connecting; if it clears after Stripe review, disconnect and reconnect in Payhip.
-2. Click **Add new product → Membership** and name it **Wicked Imgui Pro**.
+2. Click **Add new product → Membership** and name it **Wicked-Builder Pro**.
 3. Open the product's **Pricing** tab and click **Add Pricing Plan** twice:
-   - **Wicked Imgui Pro Monthly** — Subscription, `$25`, **every month**
-   - **Wicked Imgui Pro Yearly** — Subscription, `$108`, **every year**
+   - **Wicked-Builder Pro Monthly** — Subscription, `$25`, **every month**
+   - **Wicked-Builder Pro Yearly** — Subscription, `$108`, **every year**
 4. In each plan's row click **Copy URL** to get its direct checkout URL.
 5. Open the **Publish** tab, set **Published** + **Visible**, and Save. A DRAFT product cannot take payments.
 
 One Membership product with two plans is fine. Note that **posts are not pricing plans** — plan names typed into posts do not enable checkout. The published sales page still has Payhip's placeholder copy ("Membership Title", "Example Text") that should be replaced in the **Store Builder** before promoting the product.
 
-Ask buyers to use the **same email** on Payhip as their Wicked Imgui account so the webhook can match the subscription to the right account. The dashboard also appends `metadata[wicked_email]` to any Payhip checkout URL in live mode, which helps match the account if the buyer uses a different email.
+Ask buyers to use the **same email** on Payhip as their Wicked-Builder account so the webhook can match the subscription to the right account. The dashboard also appends `metadata[wicked_email]` to any Payhip checkout URL in live mode, which helps match the account if the buyer uses a different email.
 
 ## 3. Put the public links in `.env`
 

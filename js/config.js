@@ -3,10 +3,10 @@ import { CHECKOUT_LINKS } from './checkout-links.js';
 
 export const CONFIG = {
   // Where the account server is. Empty = preview mode (accounts stored in this browser only).
-  // When the Wicked Imgui account server (../server) hosts this folder it sets this to '/' by itself.
+  // When the Wicked-Builder account server (../server) hosts this folder it sets this to '/' by itself.
   apiBase: '',
   // Release metadata now lives in js/release.js — the Downloads page reads from there.
-  version: '2.10.0',
+  version: '2.11.0',
   releaseDate: '2026-11-19',
   // ---------------------------------------------------------------- updates
   // Self-hosted generic update feed (free). tools\attach-release.ps1 writes both
@@ -85,7 +85,7 @@ export const CONFIG = {
   legal: {
     country: 'United States',
     state: 'Florida',
-    operator: 'Wicked Imgui, operated by an individual developer',
+    operator: 'Wicked-Builder, operated by an individual developer',
     email: 'leakz15@programmer.net',
     updated: '2026-11-19',   // change when you change the terms or the privacy policy
     // Sent by signup and stored with the acceptance timestamp by the account server.
