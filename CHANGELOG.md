@@ -5,6 +5,16 @@ Every `- [Tag] text` bullet becomes one `changes` entry in `js/release.js`.
 Keep the bullets on a single line. When a section for the version being published
 does not exist, the pipeline keeps the existing `changes` array unchanged.
 
+## [2.11.6] - 2026-12-02
+
+- [Widgets] Six brand-new widget types, fully editable and exportable to C++, C# and Rust: Minimap (tactical map with grid, POI markers, player arrow and view cone), Gauge (circular dial with arc, needle and value), Tree view (collapsible hierarchy), Log panel (timestamped console with INFO/OK/WARN/ERROR severity colouring), Crosshair (dot, gap, length, thickness, outline, T-mode, ring) and User row (avatar, name, subtitle, status dot).
+- [Templates] Three new showcase templates: Ops Deck (control-room deck with a service tree, health gauges, sector map, operator rows and a live console), Sight HUD (overlay HUD with a crosshair, zone map, FPS gauge, loadout readout and event log) and Sentinel (secure-boot loader with key entry, device code, handshake log and a bound session row).
+- [ESP Loader] Enhanced with a minimap, FPS gauge, crosshair, operator row, event log and an ESP v4 chip.
+- [Templates] 136 templates in total (28 window + 108 loader) - zero duplicate structures, unique widget IDs everywhere.
+- [Fix] Colours on the v2.11.5 widgets were resolving to white: a literal hex was being passed where a theme role was expected. All of them now use their intended colours.
+- [Quality] The test harness silently passed any assertion that returned a description string instead of failing. It now fails correctly and the suite grew from 941 to 1005 real checks, all green.
+- [Quality] New QA gate: every registered widget type must be wired through the whole pipeline (registry, runtime style, renderer, palette, label, code generation). An unwired type can no longer ship as a widget that renders as nothing.
+
 ## [2.10.0] - 2026-11-20
 
 - [Kits] Added three more MIT-sourced ImThemes kits — Everforest, Discord Dark and Purple Comfy — with exact rgba() palette/style boards, global presets, editable premades and verbatim upstream licence texts (25 kits, 48 presets, 28 premades, 124 visual boards).

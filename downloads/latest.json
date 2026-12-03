@@ -1,17 +1,17 @@
 {
-    "version": "2.11.0",
-    "date": "2026-11-27",
-    "releaseDate": "2026-11-28T07:14:52.0314649Z",
+    "version": "2.11.6",
+    "date": "2026-12-02",
+    "releaseDate": "2026-12-03T02:24:37Z",
     "channel": "stable",
-    "bytes": 168637281,
-    "size": "160.8 MB",
-    "sha256": "a6f92bc2f4dcf8100fc58e4b7ab2d1928940101e5907c186eaff6c8a535d9b21",
-    "sha512": "sLpHTR89ezkU+IwKsJ42B0NZ2P53vypXYLIZPRKUmcXpgxf0Gb7SIk6EYk5Zp8JSo+X44e5NZJQHBAR44Pns9w==",
-    "file": "WickedBuilder-Portable-2.11.0.zip",
-    "url": "https://github.com/Tone730/wicked-imgui-releases/releases/latest/download/WickedBuilder-Portable-2.11.0.zip",
+    "bytes": 168698688,
+    "size": "160.9 MB",
+    "sha256": "53a9c27a9a20907a6b04938989014bcb01797c20741052601a026a8ca4e54d73",
+    "sha512": "codIw6gf46C7LTUlRpaQ0ZuCvz5oI4Qpj5e9VwgXaZC85lHPmJI4EdM9tZrXba/7twO9VG2WBbq7G776nsMuvQ==",
+    "file": "WickedBuilder-Portable-2.11.6.zip",
+    "url": "https://github.com/Tone730/wicked-imgui-releases/releases/latest/download/WickedBuilder-Portable-2.11.6.zip",
     "feed": "https://github.com/Tone730/wicked-imgui-releases/releases/latest/download/latest.json",
     "electronFeed": "https://github.com/Tone730/wicked-imgui-releases/releases/latest/download/latest.yml",
-    "notes": "Local full-access portable build. Extract the ZIP and run Wicked-Builder.exe; no sign-in, license key, or installer is required. v2.11.0: screenshot-to-layout reconstruction (offline CV analysis turns mockups into editable widgets), renamed to Wicked-Builder, three new MIT ImThemes kits (Everforest, Discord Dark, Purple Comfy), five button style presets, four project templates, three offline AI prompts, 58 new lexicon controls. Local AI stays key/sign-in/network-free.",
+    "notes": "Local full-access portable build. Extract the ZIP and run Wicked-Builder.exe; no sign-in, license key, or installer is required. v2.11.6: six new widget types (Minimap, Gauge, Tree view, Log panel, Crosshair, User row) wired through the full pipeline, three new showcase templates (Ops Deck, Sight HUD, Sentinel), the ESP Loader enhanced with the new widgets, 136 unique templates, and a QA gate that blocks any widget type that is not fully wired. v2.11.5: Radar, Waveform, Key-value, LED and Segment bar widgets plus the Telemetry Deck template, and a fix for widget colours that resolved to white. Local AI stays key/sign-in/network-free.",
     "kind": "Portable build",
-    "signatureV2": "OC2qD9Yrrexc0mM7cb-ng9WJLJelFLbw2qN53M5lPMEd5_s-yfzDB4I1H9HwHT6RoPJqStSYMwvEmvUiqnVgAg"
+    "signatureV2": "zPqz50j0cVQiZ_qiT-rE0yfZlqyGtAMC2is3noFnYL7xIi6YdEjFsCPS_dfZRAW68oh1xQj3yZxRFRvQyxg7DA"
 }

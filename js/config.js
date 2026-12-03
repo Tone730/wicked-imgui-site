@@ -6,8 +6,8 @@ export const CONFIG = {
   // When the Wicked-Builder account server (../server) hosts this folder it sets this to '/' by itself.
   apiBase: '',
   // Release metadata now lives in js/release.js — the Downloads page reads from there.
-  version: '2.11.0',
-  releaseDate: '2026-11-19',
+  version: '2.11.6',
+  releaseDate: '2026-12-02',
   // ---------------------------------------------------------------- updates
   // Self-hosted generic update feed (free). tools\attach-release.ps1 writes both
   // manifests into downloads\ on every build. The app reads latest.yml through
