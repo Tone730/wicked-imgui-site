@@ -19,6 +19,20 @@ python -m http.server 8124
 
 Then open <http://127.0.0.1:8124/#downloads>. ES modules require HTTP (not `file://`).
 
+## Wicked-Builder 2.12.0 (source)
+
+- Twenty new visual loader styles (Aurora Orbit … Mono Ring, Neon Tunnel,
+  Forest Mist, Candy Pop, Carbon Steel, Hologram Deck, Royal Gold, Ice
+  Crystal, Lava Flow) — 162 templates total, custom colours/tagline/status,
+  palette-only and add-as-page.
+- The offline AI bot gained `loaderStyle` ("make an aurora orbit loader",
+  `/loader terminal-boot`) and `capabilities` (`/caps` languages/backends/
+  widgets, `/export-check` UI-only check, `/share` community bundle,
+  build-from-drawing). F6 test, F5 build & run.
+- Honest state: 2.12.0 is merged in the app source; the downloadable portable
+  ZIP on this dashboard is still 2.11.6 until the Windows package is built,
+  hashed, signed-feed generated, and attached through the publish pipeline.
+
 ## Pages
 
 | File | What it does |
