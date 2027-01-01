@@ -5,6 +5,13 @@ Every `- [Tag] text` bullet becomes one `changes` entry in `js/release.js`.
 Keep the bullets on a single line. When a section for the version being published
 does not exist, the pipeline keeps the existing `changes` array unchanged.
 
+## [2.15.0] - 2027-01-01
+
+- [VFX] Animations/VFX lab: 20 VFX presets, 12 animation choreographies, motion audit/fix and reduced-motion. Try /vfx vfx-matrix, /anim anim-cascade, /vfx audit.
+- [Themes] Twelve theme packs (theme + VFX + animation together) and eight widget packs (stats, settings, profile, media, status, form, search, rating). Try /themepack theme-dracula-storm, /widgetpack widgets-stats-row.
+- [Local AI] New offline vfx tool (24 tools): list/vfx/anim/themePack/widgetPack/audit/fix/export/import plus natural language ("apply matrix rain vfx", "reduced motion please").
+- [Quality] Regression 1099 checks, AI local tools 121, AI contract 106, visual regression 124 boards, QA 8 gates 0 failed in app repo. Downloadable portable ZIP still 2.11.6 until Windows package built/hashed/attached.
+
 ## [2.14.0] - 2027-01-01
 
 - [Buttons] Button lab: 24 button styles, 10 button packs (primary, confirm, social, nav, tabs, toolbar, pagination, stepper, status, icon row), button audit (dead/tiny/duplicate/low-contrast) and safe fix. Try /buttons pack-social or /buttons audit.
