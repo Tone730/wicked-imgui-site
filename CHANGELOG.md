@@ -5,6 +5,13 @@ Every `- [Tag] text` bullet becomes one `changes` entry in `js/release.js`.
 Keep the bullets on a single line. When a section for the version being published
 does not exist, the pipeline keeps the existing `changes` array unchanged.
 
+## [2.12.0] - 2027-01-01
+
+- [Templates] Twenty new visual loader styles: Aurora Orbit, Terminal Boot, Waveform Pulse, Skeleton Pulse, Checklist Steps, Cinematic Bars, Pixel Quest, Liquid Fill, Starfield Drift, Blueprint Grid, Sunset Wave, Mono Ring, Neon Tunnel, Forest Mist, Candy Pop, Carbon Steel, Hologram Deck, Royal Gold, Ice Crystal and Lava Flow. Loading-screen UI only, fully editable and exportable.
+- [Templates] 162 templates in total (34 window + 128 loader), unique widget IDs and in-bounds layouts verified for every new style.
+- [Local AI] New offline loaderStyle + capabilities tools: loader list/apply/palette/add-page/export/import, /caps, /export-check, /share community bundle, build-from-drawing. Try "make an aurora orbit loader" or /loader terminal-boot.
+- [Quality] Portable QA harness paths, regression 1038 checks green, AI local tools 107 checks green, server API 81/81, visual regression 124 boards, full QA 9 gates 0 failed.
+
 ## [2.11.6] - 2026-12-02
 
 - [Widgets] Six brand-new widget types, fully editable and exportable to C++, C# and Rust: Minimap (tactical map with grid, POI markers, player arrow and view cone), Gauge (circular dial with arc, needle and value), Tree view (collapsible hierarchy), Log panel (timestamped console with INFO/OK/WARN/ERROR severity colouring), Crosshair (dot, gap, length, thickness, outline, T-mode, ring) and User row (avatar, name, subtitle, status dot).
