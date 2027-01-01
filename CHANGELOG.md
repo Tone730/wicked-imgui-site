@@ -5,6 +5,13 @@ Every `- [Tag] text` bullet becomes one `changes` entry in `js/release.js`.
 Keep the bullets on a single line. When a section for the version being published
 does not exist, the pipeline keeps the existing `changes` array unchanged.
 
+## [2.13.0] - 2027-01-01
+
+- [Templates] 32 loader styles, 10 login styles + multi-page login flows with redirect buttons, 8 single-player trainer presets, redeem-key/key-status/HWID-reset/license-admin pages — 197 templates total (34 window + 163 loader). UI templates only.
+- [Local AI] Assistant talk/plan/create/edit/explain/buildCheck plus loginFlow, redirect, trainerPreset, licensing, plugins tools (22 offline tools). Try /login flow, /trainer trainer-story, /redeem, /redirect audit.
+- [Plugins] Declarative plugin manifests install disabled and never run code; keyless API URL builders (DiceBear, Picsum, Placehold.co, UI Avatars).
+- [Quality] Regression 1075 checks, AI local tools 116, AI contract 104, full QA 9 gates 0 failed. Downloadable portable ZIP still 2.11.6 until Windows package built/hashed/attached.
+
 ## [2.12.0] - 2027-01-01
 
 - [Templates] Twenty new visual loader styles: Aurora Orbit, Terminal Boot, Waveform Pulse, Skeleton Pulse, Checklist Steps, Cinematic Bars, Pixel Quest, Liquid Fill, Starfield Drift, Blueprint Grid, Sunset Wave, Mono Ring, Neon Tunnel, Forest Mist, Candy Pop, Carbon Steel, Hologram Deck, Royal Gold, Ice Crystal and Lava Flow. Loading-screen UI only, fully editable and exportable.
