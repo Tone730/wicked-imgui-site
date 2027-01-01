@@ -5,6 +5,13 @@ Every `- [Tag] text` bullet becomes one `changes` entry in `js/release.js`.
 Keep the bullets on a single line. When a section for the version being published
 does not exist, the pipeline keeps the existing `changes` array unchanged.
 
+## [2.14.0] - 2027-01-01
+
+- [Buttons] Button lab: 24 button styles, 10 button packs (primary, confirm, social, nav, tabs, toolbar, pagination, stepper, status, icon row), button audit (dead/tiny/duplicate/low-contrast) and safe fix. Try /buttons pack-social or /buttons audit.
+- [Templates] 44 loader styles, 16 login styles, 12 single-player trainer presets — 219 templates total (34 window + 185 loader). UI templates only.
+- [Local AI] New offline buttons tool (23 tools): list/apply/pack/audit/fix/export/import plus natural language ("add social buttons", "audit my buttons").
+- [Quality] Regression 1098 checks, AI local tools 119, AI contract 105, visual regression 124 boards, QA 8 gates 0 failed in app repo. Downloadable portable ZIP still 2.11.6 until Windows package built/hashed/attached.
+
 ## [2.13.0] - 2027-01-01
 
 - [Templates] 32 loader styles, 10 login styles + multi-page login flows with redirect buttons, 8 single-player trainer presets, redeem-key/key-status/HWID-reset/license-admin pages — 197 templates total (34 window + 163 loader). UI templates only.

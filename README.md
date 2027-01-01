@@ -19,19 +19,20 @@ python -m http.server 8124
 
 Then open <http://127.0.0.1:8124/#downloads>. ES modules require HTTP (not `file://`).
 
-## Wicked-Builder 2.13.0 (source)
+## Wicked-Builder 2.14.0 (source)
 
-- 32 loader styles, 10 login styles + multi-page login flows (login →
-  products → launch → home) with redirect buttons, 8 single-player trainer
-  presets, redeem-key/key-status/HWID-reset/license-admin pages — 197
-  templates total (34 window + 163 loader).
+- Button lab: 24 button styles + 10 button packs (primary, confirm, social,
+  nav, tabs, toolbar, pagination, stepper, status, icon row) with button
+  audit + safe fix. 44 loader styles, 16 login styles + multi-page login
+  flows, 12 single-player trainer presets, redeem/HWID pages — 219
+  templates total (34 window + 185 loader).
 - The offline AI bot can talk, plan, create, edit, explain and build-check
-  (22 tools): `/login flow`, `/trainer trainer-story`, `/redeem`,
-  `/redirect audit`, `/tidy`, plus declarative plugins (disabled by
-  default, never code) and keyless API URL builders.
+  (23 tools): `/buttons pack-social`, `/buttons audit`, `/login flow`,
+  `/trainer trainer-story`, `/redeem`, `/redirect audit`, plus declarative
+  plugins (disabled by default, never code) and keyless API URL builders.
 - Login/redeem pages are UI templates only; credentials/keys are never
   stored, sent or logged in full. Trainer presets are single-player UI only.
-- Honest state: 2.13.0 is merged in the app source; the downloadable portable
+- Honest state: 2.14.0 is merged in the app source; the downloadable portable
   ZIP on this dashboard is still 2.11.6 until the Windows package is built,
   hashed, signed-feed generated, and attached through the publish pipeline.
 
